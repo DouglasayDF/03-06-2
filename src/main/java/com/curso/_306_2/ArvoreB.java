@@ -6,7 +6,7 @@ import java.util.List;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Application {
+public class ArvoreB {
 
     public static void main(String[] args) {
         BTree tree = new BTree(4);
@@ -20,7 +20,7 @@ public class Application {
             tree.insert(value);
         }
 
-        System.out.println("Arvore B de ordem 4 apos insercoes:");
+        System.out.println("Arvore B de ordem 4 após inserções:");
         tree.print();
 
         for (int value : valuesToRemove) {
@@ -269,7 +269,7 @@ public class Application {
         }
 
         private void print(Node node, int level) {
-            System.out.println("Nivel " + level + ": " + node.keys);
+            System.out.println("Nível " + level + ": " + node.keys);
             if (!node.leaf) {
                 for (Node child : node.children) {
                     print(child, level + 1);
@@ -296,27 +296,27 @@ public class Application {
             }
 
             private void recordLeafWithoutUnderflow() {
-                recordIfEmpty("folha sem underflow");
+                recordIfEmpty("Folha sem underflow");
             }
 
             private void recordLeafWithUnderflow() {
-                recordIfEmpty("folha com underflow");
+                recordIfEmpty("Folha com underflow");
             }
 
             private void recordRedistribution() {
-                recordIfEmpty("redistribuicao (rotacao)");
+                recordIfEmpty("Redistribuição (rotação)");
             }
 
             private void recordMerge() {
-                recordIfEmpty("fusao (merge)");
+                recordIfEmpty("Fusão (merge)");
             }
 
             private void recordInternalReplacement(int replacement) {
-                mainCase = "no interno - substituto: " + replacement;
+                mainCase = "No interno - substituto: " + replacement;
             }
 
             private void recordNotFound() {
-                recordIfEmpty("valor nao encontrado");
+                recordIfEmpty("Valor não encontrado");
             }
 
             private void recordIfEmpty(String description) {
@@ -326,7 +326,7 @@ public class Application {
             }
 
             private String message() {
-                return "Remocao " + key + ": " + mainCase;
+                return "Remoção " + key + ": " + mainCase;
             }
         }
     }
