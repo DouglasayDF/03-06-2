@@ -312,7 +312,7 @@ public class ArvoreB {
             }
 
             private void recordInternalReplacement(int replacement) {
-                mainCase = "No interno - substituto: " + replacement;
+                mainCase = "Substituindo por: " + replacement;
             }
 
             private void recordNotFound() {
