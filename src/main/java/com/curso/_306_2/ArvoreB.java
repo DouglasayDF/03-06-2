@@ -8,6 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ArvoreB {
 
+    private static final String SEPARATOR = "============================================================";
+
     public static void main(String[] args) {
         BTree tree = new BTree(4);
         int[] valuesToInsert = {
@@ -20,14 +22,41 @@ public class ArvoreB {
             tree.insert(value);
         }
 
-        System.out.println("Arvore B de ordem 4 após inserções:");
+        printTitle("ARVORE B - ORDEM 4");
+        System.out.println("Valores inseridos:");
+        System.out.println(formatValues(valuesToInsert));
+        System.out.println();
+        System.out.println("Estado inicial:");
         tree.print();
 
         for (int value : valuesToRemove) {
-            System.out.println();
+            printSeparator();
             System.out.println(tree.remove(value));
+            System.out.println("Árvore apos a remoção:");
             tree.print();
         }
+    }
+
+    private static void printTitle(String title) {
+        System.out.println(SEPARATOR);
+        System.out.println(title);
+        System.out.println(SEPARATOR);
+    }
+
+    private static void printSeparator() {
+        System.out.println();
+        System.out.println(SEPARATOR);
+    }
+
+    private static String formatValues(int[] values) {
+        StringBuilder builder = new StringBuilder("[");
+        for (int i = 0; i < values.length; i++) {
+            if (i > 0) {
+                builder.append(", ");
+            }
+            builder.append(values[i]);
+        }
+        return builder.append("]").toString();
     }
 
     private static class BTree {
@@ -70,6 +99,7 @@ public class ArvoreB {
 
         private void print() {
             print(root, 0);
+            System.out.println();
         }
 
         private void insertNonFull(Node node, int key) {
@@ -186,7 +216,8 @@ public class ArvoreB {
                 return;
             }
 
-            if (childIndex < parent.children.size() - 1 && parent.children.get(childIndex + 1).keys.size() >= minDegree) {
+            if (childIndex < parent.children.size() - 1
+                    && parent.children.get(childIndex + 1).keys.size() >= minDegree) {
                 borrowFromNext(parent, childIndex);
                 report.recordRedistribution();
                 return;
@@ -269,7 +300,7 @@ public class ArvoreB {
         }
 
         private void print(Node node, int level) {
-            System.out.println("Nível " + level + ": " + node.keys);
+            System.out.println("  ".repeat(level) + "Nível " + level + " " + node.keys);
             if (!node.leaf) {
                 for (Node child : node.children) {
                     print(child, level + 1);
@@ -304,15 +335,15 @@ public class ArvoreB {
             }
 
             private void recordRedistribution() {
-                recordIfEmpty("Redistribuição (rotação)");
+                recordIfEmpty("Redistribuição");
             }
 
             private void recordMerge() {
-                recordIfEmpty("Fusão (merge)");
+                recordIfEmpty("Fusão");
             }
 
             private void recordInternalReplacement(int replacement) {
-                mainCase = "Substituindo por: " + replacement;
+                mainCase = "Substituído por: " + replacement;
             }
 
             private void recordNotFound() {
@@ -326,9 +357,8 @@ public class ArvoreB {
             }
 
             private String message() {
-                return "Remoção " + key + ": " + mainCase;
+                return "Remoção " + key + "\nCaso: " + mainCase;
             }
         }
     }
-
 }
